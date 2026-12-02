@@ -1,0 +1,93 @@
+/* Pitch Gebrim MKT — versão animada
+   Paleta oficial: bege #F2E8DF · preto #000000 · areia #DCC8B8 */
+
+@font-face { font-family: 'Open Sans'; font-weight: 400; src: url('../fonts/OpenSans-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-weight: 600; src: url('../fonts/OpenSans-600-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-weight: 700; src: url('../fonts/OpenSans-700-latin.woff2') format('woff2'); }
+
+/* 2ª rodada: rótulos (Open Sans Bold), numerais e destaques editoriais (Times New Roman itálico) */
+.txt { position: absolute; white-space: nowrap; line-height: 1; will-change: transform, opacity; }
+.rotulo { font: 700 13px/1 'Open Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #000; }
+.num { font: italic 400 26px/1 'Times New Roman', Times, serif; color: #000; }
+.ital { font: italic 400 96px/1 'Times New Roman', Times, serif; color: #000; letter-spacing: -0.01em; }
+.cor-preto use { fill: #000 !important; }
+.cor-bege use { fill: #F2E8DF !important; }
+.fio { position: absolute; background: #000; }
+
+:root { --bege: #F2E8DF; --preto: #000000; --areia: #DCC8B8; }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { cursor: default; -webkit-font-smoothing: antialiased; }
+body.sem-cursor, body.sem-cursor * { cursor: none !important; }
+
+#stage {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  transform-origin: 0 0; overflow: hidden; background: #000;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.slide.on { visibility: visible; }
+
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; }
+
+/* texto vetorial (glifos originais do Canva) */
+.ln { position: absolute; }
+.w { position: absolute; top: 0; overflow: hidden; }
+.w.livre { overflow: visible; }
+.wi { position: absolute; inset: 0; will-change: transform; }
+.w svg, .camada svg { position: absolute; inset: 0; overflow: visible; }
+.camada { position: absolute; inset: 0; pointer-events: none; }
+
+/* fotografias e vídeos */
+.ph { position: absolute; overflow: hidden; }
+.ph .in { position: absolute; inset: 0; will-change: transform; }
+.ph img, .ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph.contem img, .ph.contem video { object-fit: contain; }
+
+/* janela de navegador (site, proposta, galeria) */
+.janela {
+  position: absolute; overflow: hidden; border-radius: 10px;
+  background: var(--bege);
+  box-shadow: 0 34px 70px -24px rgba(0,0,0,.42), 0 0 0 1px rgba(0,0,0,.10);
+}
+.janela .barra {
+  position: absolute; left: 0; right: 0; top: 0; height: 34px; background: var(--areia);
+  display: flex; align-items: center;
+}
+.janela .bolas { display: flex; gap: 8px; margin-left: 16px; }
+.janela .bolas i { width: 10px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.22); display: block; }
+.janela .url {
+  position: absolute; left: 50%; transform: translateX(-50%); top: 7px; height: 20px; padding: 0 16px;
+  border-radius: 10px; background: rgba(242,232,223,.75); color: rgba(0,0,0,.62);
+  font: 400 12px/20px 'Open Sans', sans-serif; letter-spacing: .02em; white-space: nowrap;
+}
+.janela .conteudo { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; overflow: hidden; background: #000; }
+.janela .conteudo video, .janela .conteudo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* processo (slide 8) */
+.quadro { position: absolute; overflow: hidden; background: #000; }
+.quadro img, .quadro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.balao { position: absolute; border-radius: 26px; }
+.balao .pts { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; justify-content: center; gap: 12px; }
+.balao .pts i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.clipe { position: absolute; overflow: hidden; background: #000; border-radius: 3px; }
+.clipe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* tela preta (tecla B) e painel de ensaio (tecla I) */
+#preto { position: fixed; inset: 0; background: #000; z-index: 50; display: none; }
+#info {
+  position: fixed; left: 18px; bottom: 18px; z-index: 60; display: none; max-width: 760px;
+  background: rgba(0,0,0,.82); color: var(--bege); border-radius: 12px; padding: 16px 20px;
+  font: 400 15px/1.45 'Open Sans', sans-serif;
+}
+#info b { font-weight: 600; }
+#info .tempo { font-size: 28px; font-weight: 600; letter-spacing: .02em; }
+#info .fala { margin-top: 8px; opacity: .85; }
+#info .teclas { margin-top: 10px; font-size: 12px; opacity: .6; }
+#aviso {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 70;
+  background: var(--bege); color: #000; padding: 26px 34px; border-radius: 12px; display: none;
+  font: 400 18px/1.5 'Open Sans', sans-serif; max-width: 640px; text-align: center;
+}

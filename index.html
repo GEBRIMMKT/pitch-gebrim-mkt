@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pitch Gebrim MKT · Laila Gebrim</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ideias, marcas e histórias em movimento.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pitch Gebrim MKT · Laila Gebrim">
+<meta property="og:description" content="Ideias, marcas e histórias em movimento.">
+<meta property="og:url" content="https://gebrimmkt.github.io/pitch-gebrim-mkt/">
+<meta property="og:image" content="https://gebrimmkt.github.io/pitch-gebrim-mkt/arquivos/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="arquivos/css/pitch.css">
+<style>
+  /* dica de navegação só na versão online; some no primeiro clique ou tecla */
+  #dica { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 40;
+    font: 600 12px/1 'Open Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(0,0,0,.55); background: rgba(242,232,223,.85); padding: 10px 16px; border-radius: 20px;
+    transition: opacity .6s; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="dica">clique ou → para avançar · F para tela cheia</div>
+
+<script>
+/* Versão online (GitHub Pages). O documentário aqui é uma cópia 1080p mais leve;
+   a versão no computador da Laila usa o arquivo 4K original. */
+window.PITCH_CONFIG = {
+  mostrarEnderecoNaJanela: true,
+  slide1MostrarRotulo: false,
+  slide2SegundoPlano: true,
+  slide14Video: 'arquivos/video/s14_bastidores.mp4',
+  documentario: 'arquivos/video/RAYO_DE_LUAR_MINIDOC_V3_1080p.mp4'
+};
+(() => {
+  const esconder = () => { const d = document.getElementById('dica'); if (d) { d.style.opacity = 0; setTimeout(() => d.remove(), 700); } removeEventListener('keydown', esconder); removeEventListener('click', esconder); };
+  addEventListener('keydown', esconder); addEventListener('click', esconder);
+})();
+</script>
+<script src="arquivos/js/gsap.min.js"></script>
+<script src="arquivos/js/texto.js"></script>
+<script src="arquivos/js/pitch.js"></script>
+<script src="arquivos/js/mapa.js"></script>
+<script src="arquivos/js/slides.js"></script>
+</body>
+</html>
